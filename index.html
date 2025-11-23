@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nun‑Mun — Cute Puzzle Lover</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #fffaf0;   /* soft cream */
+      --accent: #8b2e6b; /* warm maroon-ish (playful) */
+      --accent-light: #b35793;
+      --muted: #6b6b6b;
+      --card: #ffffff;
+      --radius: 12px;
+      --maxw: 900px;
+      --ff: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: #222;
+      font-family: var(--ff);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 24px;
+    }
+    
+    /* Header Styles */
+    .site-header {
+      background: linear-gradient(90deg, rgba(139,46,107,0.95), rgba(139,46,107,0.86));
+      color: white;
+      padding: 18px 0;
+      border-bottom: 4px solid rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .site-header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+    
+    .logo {
+      margin: 0;
+      font-size: 1.6rem;
+      letter-spacing: 0.6px;
+    }
+    
+    .logo .spark {
+      font-size: 1.1rem;
+      margin-left: 6px;
+    }
+    
+    /* Hamburger Menu */
+    .menu-toggle {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      display: none;
+    }
+    
+    /* Main Navigation */
+    .main-nav {
+      display: flex;
+      gap: 14px;
+    }
+    
+    .main-nav a {
+      color: rgba(255,255,255,0.95);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+    }
+    
+    .main-nav a:hover {
+      background-color: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+    
+    /* Hero Section */
+    .hero {
+      padding: 60px 24px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(139,46,107,0.05) 0%, rgba(255,255,255,0) 100%);
+      border-radius: 0 0 20px 20px;
+      margin-bottom: 30px;
+    }
+    
+    .hero h2 {
+      margin: 0 0 20px 0;
+      font-size: 2.2rem;
+      color: var(--accent);
+    }
+    
+    .lead {
+      font-size: 1.25rem;
+      margin: 12px 0;
+      color: #333;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .small {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-top: 10px;
+    }
+    
+    .cta-row {
+      margin-top: 30px;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      margin: 0 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(139,46,107,0.2);
+    }
+    
+    .btn:hover {
+      background: var(--accent-light);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 8px rgba(139,46,107,0.3);
+    }
+    
+    .btn.ghost {
+      background: transparent;
+      border: 2px solid rgba(139,46,107,0.3);
+      color: var(--accent);
+      box-shadow: none;
+    }
+    
+    .btn.ghost:hover {
+      background: rgba(139,46,107,0.1);
+      box-shadow: 0 4px 6px rgba(139,46,107,0.1);
+    }
+    
+    /* Card Styles */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 30px;
+      margin: 30px 0;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      transition: transform 0.3s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    
+    /* Section Headings */
+    section h3 {
+      color: var(--accent);
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      border-bottom: 2px solid rgba(139,46,107,0.2);
+      padding-bottom: 10px;
+    }
+    
+    section p {
+      margin-bottom: 15px;
+    }
+    
+    /* Hobbies Section */
+    .hobby-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    
+    .hobby-list li {
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,1));
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .hobby-list li:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    }
+    
+    .hobby-list strong {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: 1.3rem;
+    }
+    
+    .hobby-list p {
+      flex-grow: 1;
+    }
+    
+    /* Animals Section */
+    .animal-row {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .animal {
+      flex: 1;
+      background: rgba(139,46,107,0.06);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 1.2rem;
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .animal:hover {
+      transform: translateY(-5px);
+      background: rgba(139,46,107,0.1);
+    }
+    
+    .animal span {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    
+    /* Gallery Section */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .photo {
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,250,1));
+      border: 2px dashed rgba(0,0,0,0.04);
+      padding: 40px;
+      border-radius: 10px;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+    
+    .photo:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+      border-color: rgba(139,46,107,0.2);
+    }
+    
+    /* Contact Section */
+    .note {
+      background: linear-gradient(90deg, rgba(139,46,107,0.06), rgba(0,0,0,0.02));
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.1rem;
+    }
+    
+    /* Footer */
+    .site-footer {
+      padding: 30px 0;
+      margin-top: 50px;
+      border-top: 1px solid rgba(0,0,0,0.04);
+      background: rgba(139,46,107,0.03);
+    }
+    
+    .site-footer p {
+      margin: 6px 0;
+      color: var(--muted);
+    }
+    
+    .muted {
+      color: var(--muted);
+    }
+    
+    .small {
+      font-size: 0.9rem;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      
+      .main-nav {
+        position: fixed;
+        top: 0;
+        left: -280px;
+        width: 280px;
+        height: 100%;
+        background: var(--accent);
+        flex-direction: column;
+        padding: 80px 20px 20px;
+        transition: left 0.3s ease;
+        z-index: 1000;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+      }
+      
+      .main-nav.active {
+        left: 0;
+      }
+      
+      .main-nav a {
+        padding: 15px;
+        margin: 5px 0;
+        border-radius: 4px;
+        text-align: center;
+        font-size: 1.1rem;
+      }
+      
+      .site-header .container {
+        padding: 0 20px;
+      }
+      
+      .animal-row {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .hero {
+        padding: 40px 20px;
+      }
+      
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+      
+      .lead {
+        font-size: 1.1rem;
+      }
+      
+      .cta-row {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+      }
+      
+      .btn {
+        margin: 0;
+        width: 200px;
+        text-align: center;
+      }
+      
+      .hobby-list {
+        grid-template-columns: 1fr;
+      }
+      
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .container {
+        padding: 20px;
+      }
+      
+      .card {
+        padding: 20px;
+      }
+    }
+    
+    /* Overlay for mobile menu */
+    .nav-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+      display: none;
+    }
+    
+    .nav-overlay.active {
+      display: block;
+    }
+    
+    /* Close button for mobile menu */
+    .close-menu {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    
+    /* Section spacing */
+    section {
+      margin-bottom: 50px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Overlay -->
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <header class="site-header">
+    <div class="container">
+      <button class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <h1 class="logo">Nun‑Mun <span class="spark">😊</span></h1>
+      <nav class="main-nav" id="mainNav">
+        <button class="close-menu" id="closeMenu">
+          <i class="fas fa-times"></i>
+        </button>
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#animals">Animals</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero container">
+      <h2>Hello — I'm Nun‑Mun!</h2>
+      <p class="lead">A cute boy who loves solving puzzles, singing silly songs, laughing a lot, and eating many tasty treats.</p>
+      <p class="small">From riddles to snacks — I do both with extra giggles.</p>
+      <div class="cta-row">
+        <a class="btn" href="#hobbies">See my hobbies</a>
+        <a class="btn ghost" href="#about">Know more</a>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <div class="card">
+        <h3>About Nun‑Mun</h3>
+        <p>Nun‑Mun is a cheerful kid who finds joy in small things: a tricky puzzle, a friendly animal, a catchy tune, and a big bowl of his favourite food. He always shares smiles and is ready to help others solve problems.</p>
+        <p>With a heart full of kindness and a mind full of curiosity, Nun-Mun brings happiness wherever he goes. His positive energy is infectious, and he believes that every day is a new adventure waiting to be explored.</p>
+      </div>
+    </section>
+
+    <section id="hobbies" class="container">
+      <h3>My Hobbies</h3>
+      <ul class="hobby-list">
+        <li>
+          <strong>Puzzle Master</strong>
+          <p>Loves jigsaw puzzles, brain-teasers, and logic games. Try to stump him — he'll try to solve it with a grin. From crosswords to Sudoku, he enjoys the challenge of finding solutions.</p>
+        </li>
+        <li>
+          <strong>Song & Laughter</strong>
+          <p>Sings silly songs and laughs contagiously — guaranteed to brighten anyone's day. Music fills his heart with joy, and he loves creating funny lyrics to popular tunes.</p>
+        </li>
+        <li>
+          <strong>Professional Eater</strong>
+          <p>Big fan of snacks, tasty lunches, and desserts — always hungry for more (and maybe seconds!). His favorite foods include pizza, ice cream, and anything with chocolate.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="animals" class="container">
+      <div class="card">
+        <h3>Favorite Animals</h3>
+        <p>Nun‑Mun loves animals of all kinds — especially fluffy dogs, curious cats, and playful birds. He likes to visit animal shelters and learn about how to care for pets.</p>
+        <div class="animal-row">
+          <div class="animal">🐶 <span>Dogs</span></div>
+          <div class="animal">🐱 <span>Cats</span></div>
+          <div class="animal">🦜 <span>Birds</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="container">
+      <h3>Gallery</h3>
+      <p class="muted">(Placeholders — replace with your favourite photos.)</p>
+      <div class="grid">
+        <div class="photo">📷 Puzzle Time</div>
+        <div class="photo">📷 Singing Fun</div>
+        <div class="photo">📷 Yummy Food</div>
+        <div class="photo">📷 Animal Friends</div>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <div class="card">
+        <h3>Contact & Fun Requests</h3>
+        <p>If you want to send Nun‑Mun a riddle, a song idea, or his favourite snack — write a note below (or replace this with a form when you're ready):</p>
+        <div class="note">
+          ✉️ Leave a friendly message for Nun‑Mun here!
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Made with ❤️ for Nun‑Mun — Keep smiling!</p>
+      <p class="muted small">Tip: To add photos, replace the placeholders in the <code>.grid .photo</code> blocks with <code>&lt;img src="your-photo.jpg" alt="…"&gt;</code>.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu functionality
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    const navOverlay = document.getElementById('navOverlay');
+    const closeMenu = document.getElementById('closeMenu');
+    
+    menuToggle.addEventListener('click', function() {
+      mainNav.classList.add('active');
+      navOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+    
+    closeMenu.addEventListener('click', function() {
+      mainNav.classList.remove('active');
+      navOverlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    });
+    
+    navOverlay.addEventListener('click', function() {
+      mainNav.classList.remove('active');
+      navOverlay.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    });
+    
+    // Close menu when clicking on a link (for mobile)
+    const navLinks = document.querySelectorAll('.main-nav a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function() {
+        mainNav.classList.remove('active');
+        navOverlay.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+    });
+  </script>
+</body>
+</html>
